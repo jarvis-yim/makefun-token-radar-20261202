@@ -1,5 +1,10 @@
 # Token Launch Radar — token-radar-01
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/jarvis-yim/makefun-token-radar-20261202/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/jarvis-yim/makefun-token-radar-20261202/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+
 A program that reads a sealed DefiLlama snapshot, finds the protocols that
 record no token and are not a wrapped / staked / bridged product of a token
 that already trades, ranks them by an implied launch value, and writes a
@@ -47,3 +52,7 @@ Then open `out/dashboard/index.html` in a browser.
 Built for the make.fun `token-radar-01` bounty. "Records no token" means
 DefiLlama records none — it is not proof a protocol has none. Implied value
 is this entry's own claim, never a prediction that a token will launch.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=0qk5v6eq&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
