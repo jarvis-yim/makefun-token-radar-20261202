@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">TOKEN LAUNCH RADAR &middot; DEFI LLAMA SNAPSHOT <span id="asOf"></span></p>
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="lede">Every protocol below <strong>records no token</strong> on DefiLlama and is not a wrapped,
+    staked or bridged product of one that trades. Each is ranked by its <strong>implied launch value</strong> —
+    what its token would be worth if the protocol's record stayed as it is. This is the radar's own claim,
+    never a prediction that a token will launch.</p>
+    <div class="stats" id="stats"></div>
+    <details class="method">
+      <summary>How the implied value is worked out</summary>
+      <p><code>implied = TVL &times; multiple</code>, with
+      <code>multiple = 0.50 &times; growth &times; age &times; size</code>, clamped to 0.12&ndash;2.40.
+      <strong>Growth</strong> comes from the 7-day TVL change (clamped &minus;50% to +100%).
+      <strong>Age</strong> from days listed with no token (capped at 3 years: a long track record with no
+      token means more pent-up launch value). <strong>Size</strong> from the protocol's log-TVL position in
+      the field (smaller, earlier protocols get a slightly higher multiple). Nothing is hardcoded by name:
+      the same formula scores all 198 pre-token protocols, and the 40-protocol watchlist is the floor,
+      never the ceiling.</p>
+    </details>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Filters">
+    <input id="q" type="search" placeholder="Search name or slug&hellip;" autocomplete="off">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <label class="check"><input id="wl" type="checkbox"> Watchlist only</label>
+    <select id="sort" aria-label="Sort">
+      <option value="rank">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7-day growth</option>
+      <option value="age">Sort: days listed</option>
+      <option value="name">Sort: name A&ndash;Z</option>
+    </select>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <section class="board">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Multiple</th><th class="num">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches these filters. Clear the search or pick another category.</p>
+  </section>
+
+  <section class="live">
+    <h2>Already launched — for comparison</h2>
+    <p>The 60 largest protocols whose token already trades, by market cap. They are <em>not</em> on the
+    board above: a token that trades has no launch left to farm. Compare their market-cap-to-TVL ratios
+    with the board's multiples.</p>
+    <table>
+      <thead><tr><th>Protocol</th><th>Token</th><th>Category</th>
+      <th class="num">TVL</th><th class="num">Market cap</th><th class="num">MCap / TVL</th></tr></thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Data: DefiLlama snapshot, frozen at the date above. &ldquo;Records no token&rdquo; is what DefiLlama
+    records — not proof a protocol has none. Farm plans name costs and time; they are not financial advice.
+    Do your own research before depositing.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
